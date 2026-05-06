@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shivank Puri — Finance & Investment Research</title>
+<meta name="description" content="BCom (Hons.) + Research, Delhi University. FRM Charter Pending, CFA Level 1 (90th %ile+). PwC India, EY, GrowX Ventures, Nippon India MF.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Geist+Mono:wght@300;400;500&family=Geist:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg:            #07090e;
+    --bg-2:          #0c0f16;
+    --surface:       #131720;
+    --surface-2:     #191d28;
+    --border:        rgba(255,255,255,0.07);
+    --border-strong: rgba(255,255,255,0.13);
+    --text:          #eef0f6;
+    --text-2:        #8e98b0;
+    --text-3:        #4e566a;
+    --blue:          #4a7bff;
+    --blue-dim:      rgba(74,123,255,0.10);
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --mono:  'Geist Mono', monospace;
+    --sans:  'Geist', system-ui, sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-weight: 300;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+  }
+
+  .page {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+
+  /* TOP BAR */
+  .topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.75rem 0;
+    border-bottom: 0.5px solid var(--border);
+    margin-bottom: 5rem;
+    opacity: 0;
+    animation: fadeUp 0.5s ease forwards;
+  }
+
+  .topbar-name {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--text-3);
+  }
+
+  .topbar-links { display: flex; gap: 2rem; }
+
+  .topbar-links a {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-3);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .topbar-links a:hover { color: var(--text); }
+
+  /* HERO */
+  .hero {
+    padding-bottom: 5rem;
+    border-bottom: 0.5px solid var(--border);
+    margin-bottom: 5rem;
+  }
+
+  .hero-eyebrow {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--blue);
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.5s ease 0.08s forwards;
+  }
+
+  .hero-name {
+    font-family: var(--serif);
+    font-size: clamp(58px, 9vw, 86px);
+    font-weight: 300;
+    line-height: 0.92;
+    color: var(--text);
+    margin-bottom: 2.5rem;
+    opacity: 0;
+    animation: fadeUp 0.5s ease 0.13s forwards;
+  }
+
+  .hero-name em {
+    font-style: italic;
+    color: var(--text-2);
+  }
+
+  .hero-bio {
+    font-size: 15px;
+    font-weight: 300;
+    line-height: 1.85;
+    color: var(--text-2);
+    max-width: 600px;
+    opacity: 0;
+    animation: fadeUp 0.5s ease 0.18s forwards;
+  }
+
+  .hero-bio strong {
+    font-weight: 500;
+    color: var(--text);
+  }
+
+  /* CREDENTIALS */
+  .cred-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 2.5rem;
+    opacity: 0;
+    animation: fadeUp 0.5s ease 0.23s forwards;
+  }
+
+  .cred {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 13px;
+    background: var(--surface);
+    border: 0.5px solid var(--border-strong);
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-2);
+    transition: border-color 0.2s, color 0.2s;
+  }
+
+  .cred:hover { border-color: var(--blue); color: var(--text); }
+
+  .cred-dot {
+    width: 4px; height: 4px;
+    border-radius: 50%;
+    background: var(--blue);
+    flex-shrink: 0;
+  }
+
+  /* SECTIONS */
+  .section {
+    margin-bottom: 5rem;
+    opacity: 0;
+    animation: fadeUp 0.5s ease forwards;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    margin-bottom: 2rem;
+  }
+
+  .section-label {
+    font-family: var(--mono);
+    font-size: 9.5px;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--text-3);
+    white-space: nowrap;
+  }
+
+  .section-rule {
+    flex: 1;
+    height: 0.5px;
+    background: var(--border);
+  }
+
+  /* EXPERIENCE */
+  .exp-list { display: flex; flex-direction: column; }
+
+  .exp-entry {
+    display: grid;
+    grid-template-columns: 155px 1fr;
+    gap: 2.5rem;
+    padding: 1.75rem 0;
+    border-bottom: 0.5px solid var(--border);
+  }
+
+  .exp-entry:first-child { border-top: 0.5px solid var(--border); }
+
+  .exp-meta { padding-top: 3px; }
+
+  .exp-firm {
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--blue);
+    display: block;
+    margin-bottom: 5px;
+  }
+
+  .exp-period {
+    font-family: var(--mono);
+    font-size: 9.5px;
+    font-weight: 300;
+    color: var(--text-3);
+    letter-spacing: 0.05em;
+    display: block;
+    line-height: 1.6;
+  }
+
+  .exp-type {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--blue);
+    background: var(--blue-dim);
+    padding: 3px 8px;
+    margin-top: 8px;
+  }
+
+  .exp-role {
+    font-family: var(--serif);
+    font-size: 20px;
+    font-weight: 400;
+    color: var(--text);
+    margin-bottom: 0.65rem;
+    line-height: 1.2;
+  }
+
+  .exp-bullets { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+
+  .exp-bullets li {
+    font-size: 13.5px;
+    font-weight: 300;
+    color: var(--text-2);
+    line-height: 1.7;
+    padding-left: 1rem;
+    position: relative;
+  }
+
+  .exp-bullets li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--text-3);
+    font-size: 11px;
+    top: 3px;
+  }
+
+  /* PROJECTS */
+  .projects-list { display: flex; flex-direction: column; }
+
+  .project-row {
+    display: grid;
+    grid-template-columns: 32px 1fr auto;
+    align-items: center;
+    gap: 1.25rem;
+    padding: 1.1rem 0.75rem;
+    border-bottom: 0.5px solid var(--border);
+    text-decoration: none;
+    color: inherit;
+    margin: 0 -0.75rem;
+    transition: background 0.18s;
+    position: relative;
+  }
+
+  .project-row::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 2px;
+    background: var(--blue);
+    opacity: 0;
+    transition: opacity 0.18s;
+  }
+
+  .project-row:first-child { border-top: 0.5px solid var(--border); }
+  .project-row:hover { background: var(--surface); }
+  .project-row:hover::before { opacity: 1; }
+
+  .proj-num {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--text-3);
+    letter-spacing: 0.05em;
+    text-align: right;
+  }
+
+  .proj-title {
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--text);
+    line-height: 1.3;
+  }
+
+  .proj-sub {
+    font-family: var(--mono);
+    font-size: 9.5px;
+    color: var(--text-3);
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    margin-top: 3px;
+  }
+
+  .proj-arrow {
+    font-size: 14px;
+    color: var(--text-3);
+    transition: transform 0.2s, color 0.2s;
+  }
+
+  .project-row:hover .proj-arrow { transform: translate(2px,-2px); color: var(--blue); }
+
+  /* EDUCATION */
+  .edu-block {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 1.5rem;
+    align-items: start;
+    padding: 1.75rem;
+    background: var(--surface);
+    border: 0.5px solid var(--border-strong);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .edu-block::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, var(--blue) 0%, transparent 60%);
+  }
+
+  .edu-degree {
+    font-family: var(--serif);
+    font-size: 22px;
+    font-weight: 400;
+    color: var(--text);
+    line-height: 1.2;
+    margin-bottom: 6px;
+  }
+
+  .edu-institution {
+    font-size: 13px;
+    font-weight: 300;
+    color: var(--text-3);
+    line-height: 1.6;
+  }
+
+  .edu-badges { display: flex; flex-direction: column; gap: 6px; align-items: flex-end; }
+
+  .edu-badge {
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 5px 10px;
+    border: 0.5px solid var(--blue);
+    color: var(--blue);
+    white-space: nowrap;
+    background: var(--blue-dim);
+  }
+
+  /* SKILLS */
+  .skills-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+
+  .skill {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-3);
+    padding: 7px 13px;
+    border: 0.5px solid var(--border-strong);
+    transition: background 0.18s, color 0.18s;
+  }
+
+  .skill:hover { background: var(--surface); color: var(--text); }
+
+  /* FOOTER */
+  .footer {
+    border-top: 0.5px solid var(--border);
+    padding: 2rem 0 3.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .footer-left {
+    font-family: var(--mono);
+    font-size: 9.5px;
+    color: var(--text-3);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .footer-right { display: flex; gap: 2rem; }
+
+  .footer-right a {
+    font-family: var(--mono);
+    font-size: 9.5px;
+    color: var(--text-3);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .footer-right a:hover { color: var(--blue); }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .s1 { animation-delay: 0.28s; }
+  .s2 { animation-delay: 0.36s; }
+  .s3 { animation-delay: 0.44s; }
+  .s4 { animation-delay: 0.52s; }
+  .s5 { animation-delay: 0.58s; }
+
+  @media (max-width: 620px) {
+    .page { padding: 0 1.25rem; }
+    .topbar-links { display: none; }
+    .exp-entry { grid-template-columns: 1fr; gap: 0.75rem; }
+    .edu-block { grid-template-columns: 1fr; }
+    .edu-badges { align-items: flex-start; flex-direction: row; flex-wrap: wrap; }
+    .footer { flex-direction: column; align-items: flex-start; }
+  }
+
+  ::-webkit-scrollbar { width: 3px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--surface-2); }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <nav class="topbar">
+    <span class="topbar-name">Shivank Puri</span>
+    <div class="topbar-links">
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#education">Education</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-eyebrow">Finance · Valuation · Investment Research</div>
+    <h1 class="hero-name">Shivank<br><em>Puri</em></h1>
+    <p class="hero-bio">
+      BCom (Hons.) + Research candidate at <strong>Shaheed Bhagat Singh College, Delhi University</strong>.
+      Cleared <strong>FRM</strong> (Charter Pending) and <strong>CFA Level 1</strong> (90th percentile+).
+      Internship experience across <strong>PwC India</strong> (Deals Advisory), <strong>GrowX Ventures</strong> (Tech VC Fund),
+      <strong>EY</strong> (Strategy &amp; Transactions) and <strong>Nippon India Mutual Fund</strong> —
+      with a focus on valuation, equity research, and financial modelling for M&amp;A and investment contexts.
+    </p>
+    <div class="cred-strip">
+      <div class="cred"><div class="cred-dot"></div>FRM · Charter Pending</div>
+      <div class="cred"><div class="cred-dot"></div>CFA Level 1 · 90th %ile+</div>
+      <div class="cred"><div class="cred-dot"></div>PwC India</div>
+      <div class="cred"><div class="cred-dot"></div>EY</div>
+      <div class="cred"><div class="cred-dot"></div>GrowX Ventures</div>
+      <div class="cred"><div class="cred-dot"></div>Nippon India MF</div>
+    </div>
+  </header>
+
+  <section id="experience" class="section s1">
+    <div class="section-header">
+      <span class="section-label">Internship Experience</span>
+      <div class="section-rule"></div>
+    </div>
+    <div class="exp-list">
+
+      <div class="exp-entry">
+        <div class="exp-meta">
+          <span class="exp-firm">PwC India</span>
+          <span class="exp-period">Jan 2026 – Apr 2026</span>
+          <span class="exp-period">Deals Advisory</span>
+          <span class="exp-type">Intern</span>
+        </div>
+        <div>
+          <div class="exp-role">Deals Advisory — Transaction Services</div>
+          <ul class="exp-bullets">
+            <li>Executed Product Due Diligence for a $500M PE deal — 3-company peer benchmarking and trading/transaction comps to assess competitive positioning and valuation drivers.</li>
+            <li>Assisted in 3 FDD/VDD engagements across consumer and EV sectors within the Transaction Services team.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-entry">
+        <div class="exp-meta">
+          <span class="exp-firm">GrowX Ventures</span>
+          <span class="exp-period">Jun 2025 – Sep 2025</span>
+          <span class="exp-period">Tech VC Fund</span>
+          <span class="exp-type">Intern</span>
+        </div>
+        <div>
+          <div class="exp-role">Investment Research</div>
+          <ul class="exp-bullets">
+            <li>Supported investment evaluation for a ₹400Cr SEBI-registered fund — sector analysis and company-specific recommendations for Seed and Series A rounds.</li>
+            <li>Conducted deep-tech sector research, engaging with founders and industry leaders to synthesise strategic investment insights.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-entry">
+        <div class="exp-meta">
+          <span class="exp-firm">Ernst &amp; Young</span>
+          <span class="exp-period">Jun 2024 – Jul 2024</span>
+          <span class="exp-period">Strategy &amp; Transactions</span>
+          <span class="exp-type">Summer Intern</span>
+        </div>
+        <div>
+          <div class="exp-role">Strategy &amp; Transactions</div>
+          <ul class="exp-bullets">
+            <li>Reviewed 50+ M&amp;A, PE and VC deals via VCCEdge to analyse investment trends and deal flows, improving analysis efficiency by 50%.</li>
+            <li>Analysed public financial data to support the Transaction Diligence team on valuation insights and investment decisions.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-entry">
+        <div class="exp-meta">
+          <span class="exp-firm">Nippon India MF</span>
+          <span class="exp-period">Dec 2022 – Jan 2023</span>
+          <span class="exp-period">Asset Management</span>
+          <span class="exp-type">Research Intern</span>
+        </div>
+        <div>
+          <div class="exp-role">Equity &amp; Fund Research</div>
+          <ul class="exp-bullets">
+            <li>Prepared investment research reports on multiple Nippon MF schemes — analysing performance trends, risk-return characteristics, and taxation/compounding impact.</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="projects" class="section s2">
+    <div class="section-header">
+      <span class="section-label">Selected Projects</span>
+      <div class="section-rule"></div>
+    </div>
+    <div class="projects-list">
+
+      <a class="project-row" href="https://1drv.ms/x/c/b319d4f6996754ae/EblofTXkh2tOriTa3UKU1X0BXJCTlJKJ1Vb51jswcMR1BA?e=RXv7ut" target="_blank" rel="noopener">
+        <span class="proj-num">01</span>
+        <div>
+          <div class="proj-title">Asian Paints — Equity Valuation</div>
+          <div class="proj-sub">DCF · Dividend Discount · Comparable Companies</div>
+        </div>
+        <span class="proj-arrow">↗</span>
+      </a>
+
+      <a class="project-row" href="https://1drv.ms/p/c/b319d4f6996754ae/IQDvyCoHKTwjRpNHFdm8zU-SATcJ8JTNsKUZ3YOUY5qSJbM?e=uP8Wby" target="_blank" rel="noopener">
+        <span class="proj-num">02</span>
+        <div>
+          <div class="proj-title">Electronic Arts — LBO Transaction Overview</div>
+          <div class="proj-sub">Leveraged Buyout · Private Equity · Returns Modelling</div>
+        </div>
+        <span class="proj-arrow">↗</span>
+      </a>
+
+      <a class="project-row" href="https://1drv.ms/p/c/b319d4f6996754ae/IQB5qZQZP0i2R7K-30wzLKZzAfUCsUcIjPCMNgX-nNsPyIA?e=LHydNo" target="_blank" rel="noopener">
+        <span class="proj-num">03</span>
+        <div>
+          <div class="proj-title">Chevron–Hess — M&amp;A Transaction Overview</div>
+          <div class="proj-sub">M&amp;A · Deal Structuring · Synergy Analysis</div>
+        </div>
+        <span class="proj-arrow">↗</span>
+      </a>
+
+      <a class="project-row" href="https://1drv.ms/x/c/b319d4f6996754ae/Ec9Ia7UGEUpFuI9cHbPlNMEBtg2jFyx2r7b6LmzWymIdjA?e=ZocagK" target="_blank" rel="noopener">
+        <span class="proj-num">04</span>
+        <div>
+          <div class="proj-title">Hindustan Unilever — Equity Valuation</div>
+          <div class="proj-sub">DCF · Dividend Discount · Comps · Scenario Analysis</div>
+        </div>
+        <span class="proj-arrow">↗</span>
+      </a>
+
+      <a class="project-row" href="https://1drv.ms/x/c/b319d4f6996754ae/EeGlNVV4dttIi0HpRw3l9-cBWQOWdzbZyK77KUwSJZVvKw?e=gM6GLL" target="_blank" rel="noopener">
+        <span class="proj-num">05</span>
+        <div>
+          <div class="proj-title">Tata Consumer Products — Financial Model</div>
+          <div class="proj-sub">3-Statement Model · Revenue Forecasting · Sensitivity</div>
+        </div>
+        <span class="proj-arrow">↗</span>
+      </a>
+
+      <a class="project-row" href="https://github.com/ShivankPuri/Projects/blob/main/Historical%20VaR.ipynb" target="_blank" rel="noopener">
+        <span class="proj-num">06</span>
+        <div>
+          <div class="proj-title">Historical Value-at-Risk — Python</div>
+          <div class="proj-sub">Quantitative Risk · VaR · Python · Financial Analytics</div>
+        </div>
+        <span class="proj-arrow">↗</span>
+      </a>
+
+    </div>
+  </section>
+
+  <section id="education" class="section s3">
+    <div class="section-header">
+      <span class="section-label">Education &amp; Credentials</span>
+      <div class="section-rule"></div>
+    </div>
+    <div class="edu-block">
+      <div>
+        <div class="edu-degree">BCom (Hons.) + Research</div>
+        <div class="edu-institution">Shaheed Bhagat Singh College, University of Delhi &nbsp;·&nbsp; NEP 3+1 &nbsp;·&nbsp; 7.9 CGPA</div>
+      </div>
+      <div class="edu-badges">
+        <div class="edu-badge">FRM · Charter Pending</div>
+        <div class="edu-badge">CFA L1 · 90th %ile+</div>
+        <div class="edu-badge">CFA L2 · In Progress</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section s4">
+    <div class="section-header">
+      <span class="section-label">Skills</span>
+      <div class="section-rule"></div>
+    </div>
+    <div class="skills-grid">
+      <span class="skill">Financial Analysis</span>
+      <span class="skill">Equity Research</span>
+      <span class="skill">DCF Valuation</span>
+      <span class="skill">Comparable Companies</span>
+      <span class="skill">LBO Modelling</span>
+      <span class="skill">M&amp;A Analysis</span>
+      <span class="skill">3-Statement Modelling</span>
+      <span class="skill">Transaction Diligence</span>
+      <span class="skill">Risk Management</span>
+      <span class="skill">Portfolio Management</span>
+      <span class="skill">Quantitative Analysis</span>
+      <span class="skill">Python</span>
+      <span class="skill">Excel · VBA</span>
+      <span class="skill">Bloomberg</span>
+    </div>
+  </section>
+
+  <footer class="footer section s5">
+    <span class="footer-left">© 2025 Shivank Puri &nbsp;·&nbsp; Delhi, India</span>
+    <div class="footer-right">
+      <a href="https://www.linkedin.com/in/shivankpuri" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/ShivankPuri" target="_blank" rel="noopener">GitHub</a>
+      <a href="mailto:shivankpuri@gmail.com">Email</a>
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>
